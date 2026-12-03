@@ -1,0 +1,70 @@
+# ===== .NET =====
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+*.dll
+*.exe
+*.pdb
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.cache
+*.tlog
+*.vspscc
+*.vssscc
+*.pidb
+*.nupkg
+*.snupkg
+*.nuspec
+project.lock.json
+project.fragment.lock.json
+artifacts/
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# ===== IDEs / Editores =====
+# Configurações locais de IDE não vão para o repositório
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== Documentação local =====
+# Notas e guias de estudo ficam apenas na máquina, não são versionados
+docs/
+
+# ===== Honeypot / dados sensíveis =====
+# Capturas de atacantes e credenciais coletadas NUNCA devem ir para o Git
+logs.txt
+logs/
+*.log
+captures/
+capture/
+data/
+*.pcap
+
+# ===== Certificados e segredos (TLS/HTTPS) =====
+*.pfx
+*.p12
+*.key
+*.crt
+*.pem
+*.cer
+!src/Infras/Pages/*.crt
+secrets.json
+.env
+.env.*
+appsettings.*.local.json
+
+# ===== Build tools =====
+Makefile.bak

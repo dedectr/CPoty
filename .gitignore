@@ -53,6 +53,10 @@ capture/
 data/
 *.pcap
 
+
+logs.*
+
+
 # ===== Certificados e segredos (TLS/HTTPS) =====
 *.pfx
 *.p12

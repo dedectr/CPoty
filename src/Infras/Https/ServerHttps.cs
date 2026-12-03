@@ -1,5 +1,6 @@
 using HttpServerLite;
 using src.Interfaces.Https;
+using src.Infra.Logs;
 
 namespace src.Infras.Https
 {
@@ -25,13 +26,14 @@ namespace src.Infras.Https
         }
         private static async Task RouteDefault(HttpContext ctx)
         {
-            string response = "Olá! Servidor funcionando.";
-
+            string ipSalvar = ctx.Request.Source.IpAddress;
+            string response = $"Olá! {ipSalvar}.";
             ctx.Response.StatusCode = 200;
             ctx.Response.ContentType = "text/plain";
             ctx.Response.ContentLength = response.Length;
 
             await ctx.Response.SendAsync(response);
+            await RegisterLogs.SaveLogs(ipSalvar);
         }
     }
 }

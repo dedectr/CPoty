@@ -1,6 +1,7 @@
 .PHONY: run build clean
 
 run:
+	clear
 	dotnet run --project src/src.csproj
 
 build:

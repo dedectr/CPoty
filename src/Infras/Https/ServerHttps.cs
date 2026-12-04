@@ -24,16 +24,21 @@ namespace src.Infras.Https
             server.Settings.Headers.Host = $"https://{host}:{port}";
             return server;
         }
+
         private static async Task RouteDefault(HttpContext ctx)
         {
             string ipSalvar = ctx.Request.Source.IpAddress;
-            string response = $"Olá! {ipSalvar}.";
-            ctx.Response.StatusCode = 200;
-            ctx.Response.ContentType = "text/plain";
-            ctx.Response.ContentLength = response.Length;
+            int portSave = ctx.Request.Source.Port;
 
+
+            string response = $"SLK!";
+            ctx.Response.StatusCode = 200;
+            ctx.Response.ContentType = "text/plain; charset=uft-8";
+            ctx.Response.ContentLength = response.Length;
             await ctx.Response.SendAsync(response);
-            await RegisterLogs.SaveLogs(ipSalvar);
+
+            string save = $" IP: {ipSalvar},Porta: {portSave} \n";
+            await RegisterLogs.SaveLogs(save);
         }
     }
 }
